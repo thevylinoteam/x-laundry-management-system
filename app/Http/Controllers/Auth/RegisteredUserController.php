@@ -25,7 +25,12 @@ class RegisteredUserController extends Controller
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'phone' => ['nullable', 'string', 'max:40'],
             'password' => ['required', 'confirmed', Password::defaults()],
+            'referral_code' => ['nullable', 'string', 'max:40'],
         ]);
+
+        $referrer = ! empty($data['referral_code'])
+            ? User::where('referral_code', $data['referral_code'])->first()
+            : null;
 
         $user = User::create([
             'name' => $data['name'],
@@ -34,6 +39,7 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($data['password']),
             'role' => 'customer',
             'referral_code' => 'XL-'.strtoupper(Str::random(6)),
+            'referred_by' => $referrer?->id,
         ]);
 
         event(new Registered($user));

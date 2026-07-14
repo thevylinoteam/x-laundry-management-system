@@ -46,6 +46,10 @@
             <a href="{{ route('admin.branches.index') }}" class="{{ request()->routeIs('admin.branches.*') ? 'active' : '' }}"><i class="fa-solid fa-code-branch"></i> Branches</a>
         @endif
         <a href="{{ route('admin.delivery-zones.index') }}" class="{{ request()->routeIs('admin.delivery-zones.*') ? 'active' : '' }}"><i class="fa-solid fa-map-location-dot"></i> Delivery Zones</a>
+        <a href="{{ route('admin.reviews.index') }}" class="{{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}"><i class="fa-solid fa-star"></i> Reviews</a>
+        @if (module_enabled('subscriptions'))
+            <a href="{{ route('admin.subscriptions.index') }}" class="{{ request()->routeIs('admin.subscriptions.*') ? 'active' : '' }}"><i class="fa-solid fa-rotate"></i> Subscriptions</a>
+        @endif
 
         <div class="nav-label">Content</div>
         @foreach ([

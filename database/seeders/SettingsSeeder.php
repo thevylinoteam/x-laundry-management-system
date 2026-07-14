@@ -50,6 +50,11 @@ class SettingsSeeder extends Seeder
             ['payments', 'flutterwave_secret_key', '', 'text'],
             ['payments', 'bank_details', "Bank: GTBank\nAccount Name: X-Laundry Ltd\nAccount Number: 0123456789", 'textarea'],
 
+            // Loyalty & referrals
+            ['loyalty', 'loyalty_earn_rate', '100', 'number'],     // 1 point per ₦100 spent
+            ['loyalty', 'loyalty_redeem_value', '1', 'number'],    // ₦1 per point on redemption
+            ['loyalty', 'referral_bonus_points', '100', 'number'],
+
             // Order pricing & coupon engine
             ['orders', 'pickup_fee', '500', 'number'],
             ['orders', 'delivery_fee', '500', 'number'],

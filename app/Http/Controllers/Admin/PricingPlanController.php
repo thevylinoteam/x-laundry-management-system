@@ -32,8 +32,10 @@ class PricingPlanController extends ResourceController
             ['name' => 'features', 'label' => 'Features', 'type' => 'list'],
             ['name' => 'btn_text', 'label' => 'Button Text', 'col' => 6, 'default' => 'Choose Packages'],
             ['name' => 'btn_url', 'label' => 'Button URL', 'col' => 6],
-            ['name' => 'is_featured', 'label' => 'Featured (highlighted)', 'type' => 'boolean', 'col' => 4],
-            ['name' => 'is_active', 'label' => 'Active', 'type' => 'boolean', 'col' => 4, 'default' => true],
+            ['name' => 'is_featured', 'label' => 'Featured (highlighted)', 'type' => 'boolean', 'col' => 3],
+            ['name' => 'is_subscription', 'label' => 'Recurring subscription', 'type' => 'boolean', 'col' => 3],
+            ['name' => 'interval_days', 'label' => 'Renewal (days)', 'type' => 'number', 'col' => 3, 'default' => 30],
+            ['name' => 'is_active', 'label' => 'Active', 'type' => 'boolean', 'col' => 3, 'default' => true],
             ['name' => 'order', 'label' => 'Order', 'type' => 'number', 'col' => 4, 'default' => 0],
         ];
     }

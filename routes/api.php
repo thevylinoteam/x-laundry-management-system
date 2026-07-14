@@ -46,6 +46,12 @@ Route::prefix('v1')->name('api.')->group(function () {
         Route::get('wallet', [\App\Http\Controllers\Api\PaymentController::class, 'wallet'])->name('wallet');
         Route::post('wallet/fund', [\App\Http\Controllers\Api\PaymentController::class, 'fundWallet'])->name('wallet.fund');
 
+        // Engagement (loyalty, reviews, subscriptions)
+        Route::post('loyalty/redeem', [\App\Http\Controllers\Api\EngagementController::class, 'redeemLoyalty'])->name('loyalty.redeem');
+        Route::post('orders/{order:order_number}/review', [\App\Http\Controllers\Api\EngagementController::class, 'reviewOrder'])->name('orders.review');
+        Route::get('subscriptions', [\App\Http\Controllers\Api\EngagementController::class, 'subscriptions'])->name('subscriptions.index');
+        Route::post('subscriptions', [\App\Http\Controllers\Api\EngagementController::class, 'subscribe'])->name('subscriptions.store');
+
         // Rider
         Route::get('rider/orders', [RiderController::class, 'orders'])->name('rider.orders');
         Route::post('rider/orders/{order:order_number}/status', [RiderController::class, 'updateStatus'])->name('rider.status');

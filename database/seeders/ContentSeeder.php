@@ -203,6 +203,8 @@ class ContentSeeder extends Seeder
                 'name' => $name,
                 'price' => $price,
                 'period' => 'per month',
+                'interval_days' => 30,
+                'is_subscription' => true,
                 'description' => $desc,
                 'features' => $features,
                 'is_featured' => $featured,

@@ -14,7 +14,7 @@ use Laravel\Sanctum\HasApiTokens;
 #[Fillable([
     'name', 'email', 'password', 'role', 'phone', 'avatar', 'address',
     'city', 'state', 'wallet_balance', 'loyalty_points', 'referral_code',
-    'is_active', 'last_login_at',
+    'referred_by', 'is_active', 'last_login_at',
 ])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
@@ -63,6 +63,31 @@ class User extends Authenticatable implements MustVerifyEmail
     public function walletTransactions(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(WalletTransaction::class);
+    }
+
+    public function loyaltyTransactions(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(LoyaltyTransaction::class);
+    }
+
+    public function subscriptions(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function reviews(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    public function referrer(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(User::class, 'referred_by');
+    }
+
+    public function referrals(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(User::class, 'referred_by');
     }
 
     public function hasRole(string ...$roles): bool

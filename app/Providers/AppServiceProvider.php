@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Models\Menu;
+use App\Models\Order;
+use App\Observers\OrderObserver;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -18,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+        Order::observe(OrderObserver::class);
 
         // Share navigation + branding with every public-facing view. Guarded by
         // Schema::hasTable so the app still boots before migrations run.

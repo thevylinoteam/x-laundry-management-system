@@ -45,6 +45,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/profile', [DashboardController::class, 'profile'])->name('profile');
     });
 
+    // Reviews, loyalty & subscriptions
+    Route::post('/account/orders/{order:order_number}/review', [\App\Http\Controllers\ReviewController::class, 'store'])->name('order.review');
+    Route::post('/account/loyalty/redeem', [\App\Http\Controllers\LoyaltyController::class, 'redeem'])->name('customer.loyalty.redeem');
+    Route::get('/account/subscriptions', [\App\Http\Controllers\SubscriptionController::class, 'index'])->name('customer.subscriptions');
+    Route::post('/account/subscriptions', [\App\Http\Controllers\SubscriptionController::class, 'store'])->name('customer.subscriptions.store');
+    Route::post('/account/subscriptions/{subscription}/cancel', [\App\Http\Controllers\SubscriptionController::class, 'cancel'])->name('customer.subscriptions.cancel');
+
     // Payments & wallet
     Route::get('/orders/{order:order_number}/pay', [\App\Http\Controllers\PaymentController::class, 'pay'])->name('order.pay');
     Route::post('/orders/{order:order_number}/pay', [\App\Http\Controllers\PaymentController::class, 'process'])->name('order.pay.process');

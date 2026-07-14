@@ -9,7 +9,21 @@
                 <div class="col-lg-8">
                     @if (session('status'))<div class="alert alert-success">{{ session('status') }}</div>@endif
                     @if (session('error'))<div class="alert alert-danger">{{ session('error') }}</div>@endif
-                    <div class="counter-card mb-4"><div class="media-body"><h2 class="box-number">{{ money($user->wallet_balance) }}</h2><p class="box-text">Wallet Balance</p></div></div>
+                    <div class="row gy-3 mb-4">
+                        <div class="col-md-6"><div class="counter-card"><div class="media-body"><h2 class="box-number">{{ money($user->wallet_balance) }}</h2><p class="box-text">Wallet Balance</p></div></div></div>
+                        <div class="col-md-6"><div class="counter-card"><div class="media-body"><h2 class="box-number">{{ $user->loyalty_points }}</h2><p class="box-text">Loyalty Points</p></div></div></div>
+                    </div>
+                    @if (module_enabled('loyalty') && $user->loyalty_points > 0)
+                        <div class="contact-form-wrap mb-4">
+                            <h5>Redeem Loyalty Points</h5>
+                            <p class="small text-muted mb-2">1 point = {{ money(setting('loyalty_redeem_value', 1)) }} wallet credit.</p>
+                            <form method="POST" action="{{ route('customer.loyalty.redeem') }}" class="d-flex gap-2">
+                                @csrf
+                                <input type="number" name="points" class="form-control" min="1" max="{{ $user->loyalty_points }}" value="{{ $user->loyalty_points }}">
+                                <button class="th-btn">Redeem</button>
+                            </form>
+                        </div>
+                    @endif
                     <div class="contact-form-wrap mb-4">
                         <h5>Fund Wallet</h5>
                         <form method="POST" action="{{ route('customer.wallet.fund') }}" class="row gy-2 align-items-end">

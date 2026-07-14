@@ -18,6 +18,7 @@
                             <div class="col-12"><input type="text" name="phone" class="form-control" placeholder="Phone Number" value="{{ old('phone') }}"></div>
                             <div class="col-md-6"><input type="password" name="password" class="form-control" placeholder="Password" required></div>
                             <div class="col-md-6"><input type="password" name="password_confirmation" class="form-control" placeholder="Confirm Password" required></div>
+                            <div class="col-12"><input type="text" name="referral_code" class="form-control" placeholder="Referral Code (optional)" value="{{ old('referral_code', request('ref')) }}"></div>
                             <div class="col-12"><button class="th-btn btn-fw">Register</button></div>
                             <div class="col-12 text-center">Already have an account? <a href="{{ route('login') }}">Login</a></div>
                         </form>
