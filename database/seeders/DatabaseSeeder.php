@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             BlogSeeder::class,
             MenuSeeder::class,
             PageSeeder::class,
+            OperationalSeeder::class,
         ]);
     }
 }

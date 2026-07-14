@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\Admin\BlogCategoryController;
+use App\Http\Controllers\Admin\BranchController;
 use App\Http\Controllers\Admin\CounterController;
+use App\Http\Controllers\Admin\DeliveryZoneController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\FeatureController;
@@ -47,6 +50,22 @@ Route::middleware(['auth', 'staff'])->prefix('admin')->name('admin.')->group(fun
     ];
 
     foreach ($resources as $slug => $controller) {
+        Route::post("$slug/{id}/toggle", [$controller, 'toggle'])->name("$slug.toggle");
+        Route::resource($slug, $controller)->except('show')->parameters([$slug => 'id']);
+    }
+
+    // Orders (operational core)
+    Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/{order:order_number}', [OrderController::class, 'show'])->name('orders.show');
+    Route::post('orders/{order:order_number}/status', [OrderController::class, 'updateStatus'])->name('orders.status');
+    Route::post('orders/{order:order_number}/rider', [OrderController::class, 'assignRider'])->name('orders.rider');
+    Route::post('orders/{order:order_number}/payment', [OrderController::class, 'updatePayment'])->name('orders.payment');
+
+    // Branches & delivery zones
+    foreach ([
+        'branches' => BranchController::class,
+        'delivery-zones' => DeliveryZoneController::class,
+    ] as $slug => $controller) {
         Route::post("$slug/{id}/toggle", [$controller, 'toggle'])->name("$slug.toggle");
         Route::resource($slug, $controller)->except('show')->parameters([$slug => 'id']);
     }

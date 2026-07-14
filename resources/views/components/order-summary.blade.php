@@ -1,0 +1,55 @@
+@props(['order', 'statuses' => null])
+@php $statuses = $statuses ?? config('xlaundry.order_statuses'); @endphp
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="xl-card p-4" style="background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Order #{{ $order->order_number }}</h4>
+                <span class="badge bg-{{ $order->statusMeta()['color'] }}">{{ $order->statusLabel() }}</span>
+            </div>
+            <table class="table table-borderless mb-0">
+                <tbody>
+                    @foreach ($order->items as $item)
+                        <tr>
+                            <td>{{ $item->name }} <small class="text-muted">× {{ rtrim(rtrim($item->quantity, '0'), '.') }} {{ $item->unit }}</small></td>
+                            <td class="text-end">{{ money($item->subtotal) }}</td>
+                        </tr>
+                    @endforeach
+                    <tr><td>Subtotal</td><td class="text-end">{{ money($order->subtotal) }}</td></tr>
+                    @if ($order->pickup_fee)<tr><td>Pickup Fee</td><td class="text-end">{{ money($order->pickup_fee) }}</td></tr>@endif
+                    @if ($order->delivery_fee)<tr><td>Delivery Fee</td><td class="text-end">{{ money($order->delivery_fee) }}</td></tr>@endif
+                    @if ($order->express_fee)<tr><td>Express Fee</td><td class="text-end">{{ money($order->express_fee) }}</td></tr>@endif
+                    @if ($order->discount)<tr><td>Discount</td><td class="text-end text-success">−{{ money($order->discount) }}</td></tr>@endif
+                    <tr class="fw-bold border-top"><td>Total</td><td class="text-end">{{ money($order->total) }}</td></tr>
+                </tbody>
+            </table>
+            <hr>
+            <div class="row small">
+                <div class="col-6 mb-2"><strong>Pickup</strong><br>{{ $order->pickup_address }}<br>{{ optional($order->pickup_date)->format('d M Y') }} {{ $order->pickup_time }}</div>
+                <div class="col-6 mb-2"><strong>Delivery</strong><br>{{ $order->delivery_address }}<br>{{ optional($order->delivery_date)->format('d M Y') }} {{ $order->delivery_time }}</div>
+                <div class="col-6"><strong>Payment</strong><br>{{ config("xlaundry.payment_methods.{$order->payment_method}", ucfirst($order->payment_method)) }} — <span class="text-capitalize">{{ $order->payment_status }}</span></div>
+                @if ($order->rider)<div class="col-6"><strong>Rider</strong><br>{{ $order->rider->name }}</div>@endif
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="xl-card p-4" style="background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);">
+            <h5 class="mb-3">Progress</h5>
+            <ul class="list-unstyled mb-0">
+                @forelse ($order->history as $entry)
+                    <li class="d-flex mb-3">
+                        <div class="me-3"><span class="d-inline-block rounded-circle bg-{{ config("xlaundry.order_statuses.{$entry->status}.color", 'secondary') }}" style="width:12px;height:12px;margin-top:5px;"></span></div>
+                        <div>
+                            <div class="fw-semibold">{{ $entry->statusLabel() }}</div>
+                            @if ($entry->note)<small class="text-muted d-block">{{ $entry->note }}</small>@endif
+                            <small class="text-muted">{{ $entry->created_at->format('d M Y, g:i A') }}</small>
+                        </div>
+                    </li>
+                @empty
+                    <li class="text-muted">No updates yet.</li>
+                @endforelse
+            </ul>
+        </div>
+    </div>
+</div>

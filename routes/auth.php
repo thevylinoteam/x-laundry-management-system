@@ -41,6 +41,14 @@ Route::middleware('auth')->group(function () {
     Route::prefix('account')->name('customer.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/orders', [DashboardController::class, 'orders'])->name('orders');
+        Route::get('/orders/{order:order_number}', [DashboardController::class, 'showOrder'])->name('orders.show');
         Route::get('/profile', [DashboardController::class, 'profile'])->name('profile');
+    });
+
+    // Rider portal
+    Route::prefix('rider')->name('rider.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Rider\DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/orders/{order:order_number}', [\App\Http\Controllers\Rider\DashboardController::class, 'show'])->name('orders.show');
+        Route::post('/orders/{order:order_number}/status', [\App\Http\Controllers\Rider\DashboardController::class, 'updateStatus'])->name('orders.status');
     });
 });

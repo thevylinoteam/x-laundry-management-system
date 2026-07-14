@@ -56,6 +56,10 @@ Route::post('/booking', [BookingController::class, 'store'])->name('booking.stor
 Route::post('/subscribe', [SubscriberController::class, 'store'])->name('subscribe');
 Route::get('/search', [SearchController::class, 'index'])->name('search');
 
+// Public order tracking (by order number)
+Route::get('/track', [\App\Http\Controllers\OrderTrackController::class, 'form'])->name('order.track.form');
+Route::get('/track/{order:order_number}', [\App\Http\Controllers\OrderTrackController::class, 'show'])->name('order.track');
+
 // Generic CMS pages (privacy, terms, careers, ...) — keep last so it doesn't shadow named routes.
 Route::get('/p/{page:slug}', [PageController::class, 'show'])->name('pages.show');
 

@@ -87,9 +87,9 @@ class SmokeTest extends TestCase
         ])->assertCreated()->assertJsonStructure(['token', 'user' => ['id', 'email', 'role']]);
     }
 
-    public function test_api_booking_requires_auth(): void
+    public function test_api_orders_require_auth(): void
     {
-        $this->postJson('/api/v1/bookings', [
+        $this->postJson('/api/v1/orders', [
             'pickup_address' => '5 Marina',
             'pickup_date' => '2026-08-01',
         ])->assertUnauthorized();

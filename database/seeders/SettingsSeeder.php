@@ -43,6 +43,14 @@ class SettingsSeeder extends Seeder
             ['general', 'currency', 'NGN', 'text'],
             ['general', 'currency_symbol', '₦', 'text'],
 
+            // Order pricing & coupon engine
+            ['orders', 'pickup_fee', '500', 'number'],
+            ['orders', 'delivery_fee', '500', 'number'],
+            ['orders', 'express_fee', '1500', 'number'],
+            ['orders', 'coupon_code', 'WELCOME10', 'text'],
+            ['orders', 'coupon_type', 'percent', 'text'],
+            ['orders', 'coupon_value', '10', 'number'],
+
             // Homepage — About
             ['home', 'about_short', 'X-Laundry delivers professional laundry, dry cleaning, and doorstep pickup & delivery across Nigeria — clean clothes, zero stress.', 'textarea'],
             ['home', 'home_about_subtitle', 'About Us', 'text'],

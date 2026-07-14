@@ -39,6 +39,13 @@
 
         <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
 
+        <div class="nav-label">Operations</div>
+        <a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"><i class="fa-solid fa-box"></i> Orders</a>
+        @if (module_enabled('branches'))
+            <a href="{{ route('admin.branches.index') }}" class="{{ request()->routeIs('admin.branches.*') ? 'active' : '' }}"><i class="fa-solid fa-code-branch"></i> Branches</a>
+        @endif
+        <a href="{{ route('admin.delivery-zones.index') }}" class="{{ request()->routeIs('admin.delivery-zones.*') ? 'active' : '' }}"><i class="fa-solid fa-map-location-dot"></i> Delivery Zones</a>
+
         <div class="nav-label">Content</div>
         @foreach ([
             'sliders' => ['Hero Slides','fa-images'],

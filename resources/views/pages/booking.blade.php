@@ -20,15 +20,28 @@
                             <div class="col-md-6"><label>Phone</label><input type="text" name="phone" class="form-control" value="{{ old('phone', optional(auth()->user())->phone) }}" required></div>
                             <div class="col-md-6">
                                 <label>Service</label>
-                                <select name="service_id" class="form-select">
+                                <select name="service_id" class="form-select" required>
                                     <option value="">Select Service</option>
                                     @foreach ($services as $service)
-                                        <option value="{{ $service->id }}" @selected(old('service_id') == $service->id)>{{ $service->title }}</option>
+                                        <option value="{{ $service->id }}" @selected(old('service_id') == $service->id)>{{ $service->title }} — {{ money($service->price) }} {{ $service->price_unit }}</option>
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-md-8"><label>Pickup Address</label><input type="text" name="pickup_address" class="form-control" value="{{ old('pickup_address') }}" required></div>
+                            <div class="col-md-4"><label>Quantity</label><input type="number" name="quantity" class="form-control" value="{{ old('quantity', 1) }}" min="1" required></div>
                             <div class="col-md-4"><label>Pickup Date</label><input type="date" name="pickup_date" class="form-control" value="{{ old('pickup_date', now()->addDay()->toDateString()) }}" required></div>
+                            <div class="col-md-4"><label>Pickup Time</label><input type="text" name="pickup_time" class="form-control" placeholder="e.g. 10:00 AM" value="{{ old('pickup_time') }}"></div>
+                            <div class="col-md-6"><label>Pickup Address</label><input type="text" name="pickup_address" class="form-control" value="{{ old('pickup_address') }}" required></div>
+                            <div class="col-md-6"><label>Delivery Address <small class="text-muted">(leave blank to use pickup)</small></label><input type="text" name="delivery_address" class="form-control" value="{{ old('delivery_address') }}"></div>
+                            <div class="col-md-6">
+                                <label>Payment Method</label>
+                                <select name="payment_method" class="form-select">
+                                    @foreach (config('xlaundry.payment_methods') as $val => $label)
+                                        <option value="{{ $val }}" @selected(old('payment_method') == $val)>{{ $label }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6"><label>Coupon Code</label><input type="text" name="coupon_code" class="form-control" value="{{ old('coupon_code') }}"></div>
+                            <div class="col-12"><div class="form-check"><input type="hidden" name="is_express" value="0"><input type="checkbox" name="is_express" value="1" class="form-check-input" id="express" {{ old('is_express') ? 'checked' : '' }}><label class="form-check-label" for="express">Express service (same-day) — extra {{ money(setting('express_fee', 1500)) }}</label></div></div>
                             <div class="col-12"><label>Notes / Special Instructions</label><textarea name="notes" class="form-control" rows="3">{{ old('notes') }}</textarea></div>
                             <div class="col-12 text-center"><button class="th-btn">Request Pickup</button></div>
                         </form>

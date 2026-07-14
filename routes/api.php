@@ -1,8 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\ContentController;
+use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\RiderController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -33,6 +34,14 @@ Route::prefix('v1')->name('api.')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('auth/user', [AuthController::class, 'user'])->name('auth.user');
         Route::post('auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
-        Route::post('bookings', [BookingController::class, 'store'])->name('bookings.store');
+
+        // Customer orders
+        Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
+        Route::post('orders', [OrderController::class, 'store'])->name('orders.store');
+        Route::get('orders/{order:order_number}', [OrderController::class, 'show'])->name('orders.show');
+
+        // Rider
+        Route::get('rider/orders', [RiderController::class, 'orders'])->name('rider.orders');
+        Route::post('rider/orders/{order:order_number}/status', [RiderController::class, 'updateStatus'])->name('rider.status');
     });
 });

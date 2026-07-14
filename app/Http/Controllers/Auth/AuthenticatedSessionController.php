@@ -54,6 +54,10 @@ class AuthenticatedSessionController extends Controller
             return route('admin.dashboard');
         }
 
+        if ($user->isRider()) {
+            return route('rider.dashboard');
+        }
+
         return route('customer.dashboard');
     }
 }
