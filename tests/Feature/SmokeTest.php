@@ -67,9 +67,10 @@ class SmokeTest extends TestCase
         $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('Dashboard');
     }
 
-    public function test_disabled_shop_module_returns_404(): void
+    public function test_shop_module_enabled_by_default(): void
     {
-        $this->get('/shop')->assertNotFound();
+        // Shop ships enabled; module gating is covered in ShopReportTest.
+        $this->get('/shop')->assertOk();
     }
 
     public function test_api_home_returns_content(): void

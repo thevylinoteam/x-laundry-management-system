@@ -75,7 +75,27 @@
         <a href="{{ route('admin.pages.index') }}" class="{{ request()->routeIs('admin.pages.*') ? 'active' : '' }}"><i class="fa-solid fa-file-lines"></i> Pages</a>
         <a href="{{ route('admin.menus.index') }}" class="{{ request()->routeIs('admin.menus.*') ? 'active' : '' }}"><i class="fa-solid fa-bars"></i> Menus</a>
 
+        @if (module_enabled('shop'))
+            <div class="nav-label">Shop</div>
+            <a href="{{ route('admin.products.index') }}" class="{{ request()->routeIs('admin.products.*') ? 'active' : '' }}"><i class="fa-solid fa-box-open"></i> Products</a>
+            <a href="{{ route('admin.product-categories.index') }}" class="{{ request()->routeIs('admin.product-categories.*') ? 'active' : '' }}"><i class="fa-solid fa-tags"></i> Product Categories</a>
+            <a href="{{ route('admin.shop-orders.index') }}" class="{{ request()->routeIs('admin.shop-orders.*') ? 'active' : '' }}"><i class="fa-solid fa-bag-shopping"></i> Shop Orders</a>
+        @endif
+
+        @if (module_enabled('inventory'))
+            <div class="nav-label">Inventory</div>
+            <a href="{{ route('admin.inventory.index') }}" class="{{ request()->routeIs('admin.inventory.*') ? 'active' : '' }}"><i class="fa-solid fa-warehouse"></i> Stock Items</a>
+            <a href="{{ route('admin.suppliers.index') }}" class="{{ request()->routeIs('admin.suppliers.*') ? 'active' : '' }}"><i class="fa-solid fa-truck"></i> Suppliers</a>
+        @endif
+
+        @if (module_enabled('crm'))
+            <div class="nav-label">CRM</div>
+            <a href="{{ route('admin.leads.index') }}" class="{{ request()->routeIs('admin.leads.*') ? 'active' : '' }}"><i class="fa-solid fa-user-plus"></i> Leads</a>
+            <a href="{{ route('admin.complaints.index') }}" class="{{ request()->routeIs('admin.complaints.*') ? 'active' : '' }}"><i class="fa-solid fa-triangle-exclamation"></i> Complaints</a>
+        @endif
+
         <div class="nav-label">Engagement</div>
+        <a href="{{ route('admin.reports.index') }}" class="{{ request()->routeIs('admin.reports.*') ? 'active' : '' }}"><i class="fa-solid fa-chart-line"></i> Reports</a>
         <a href="{{ route('admin.messages.index') }}" class="{{ request()->routeIs('admin.messages.*') ? 'active' : '' }}"><i class="fa-solid fa-envelope"></i> Messages</a>
         <a href="{{ route('admin.subscribers.index') }}" class="{{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}"><i class="fa-solid fa-paper-plane"></i> Subscribers</a>
 

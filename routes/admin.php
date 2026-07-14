@@ -82,6 +82,29 @@ Route::middleware(['auth', 'staff'])->prefix('admin')->name('admin.')->group(fun
         Route::resource($slug, $controller)->except('show')->parameters([$slug => 'id']);
     }
 
+    // Inventory, CRM & shop resources (generic CRUD engine)
+    foreach ([
+        'inventory' => \App\Http\Controllers\Admin\InventoryItemController::class,
+        'suppliers' => \App\Http\Controllers\Admin\SupplierController::class,
+        'leads' => \App\Http\Controllers\Admin\LeadController::class,
+        'complaints' => \App\Http\Controllers\Admin\ComplaintController::class,
+        'products' => \App\Http\Controllers\Admin\ProductController::class,
+        'product-categories' => \App\Http\Controllers\Admin\ProductCategoryController::class,
+    ] as $slug => $controller) {
+        Route::post("$slug/{id}/toggle", [$controller, 'toggle'])->name("$slug.toggle");
+        Route::resource($slug, $controller)->except('show')->parameters([$slug => 'id']);
+    }
+    Route::post('inventory/{id}/adjust', [\App\Http\Controllers\Admin\InventoryItemController::class, 'adjust'])->name('inventory.adjust');
+
+    // Shop orders
+    Route::get('shop-orders', [\App\Http\Controllers\Admin\ShopOrderController::class, 'index'])->name('shop-orders.index');
+    Route::get('shop-orders/{shopOrder:order_number}', [\App\Http\Controllers\Admin\ShopOrderController::class, 'show'])->name('shop-orders.show');
+    Route::post('shop-orders/{shopOrder:order_number}/status', [\App\Http\Controllers\Admin\ShopOrderController::class, 'updateStatus'])->name('shop-orders.status');
+
+    // Reports
+    Route::get('reports', [\App\Http\Controllers\Admin\ReportController::class, 'index'])->name('reports.index');
+    Route::get('reports/orders.csv', [\App\Http\Controllers\Admin\ReportController::class, 'exportOrders'])->name('reports.orders.csv');
+
     // Settings
     Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('settings', [SettingController::class, 'update'])->name('settings.update');

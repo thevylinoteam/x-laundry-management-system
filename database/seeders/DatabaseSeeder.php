@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             MenuSeeder::class,
             PageSeeder::class,
             OperationalSeeder::class,
+            ShopInventorySeeder::class,
         ]);
     }
 }

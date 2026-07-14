@@ -43,9 +43,15 @@ Route::post('/blog/{post:slug}/comment', [BlogController::class, 'comment'])->na
 
 // Shop (module-gated inside the controller/menu)
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
+Route::get('/shop/{product:slug}', [ShopController::class, 'show'])->name('shop.show');
+Route::post('/shop/{product:slug}/add', [ShopController::class, 'addToCart'])->name('cart.add');
+Route::post('/shop/{product:slug}/wishlist', [ShopController::class, 'toggleWishlist'])->name('wishlist.toggle');
 Route::get('/cart', [ShopController::class, 'cart'])->name('cart');
+Route::post('/cart', [ShopController::class, 'updateCart'])->name('cart.update');
+Route::delete('/cart/{product:slug}', [ShopController::class, 'removeFromCart'])->name('cart.remove');
 Route::get('/wishlist', [ShopController::class, 'wishlist'])->name('wishlist');
 Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout');
+Route::post('/checkout', [ShopController::class, 'placeOrder'])->name('checkout.place');
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
