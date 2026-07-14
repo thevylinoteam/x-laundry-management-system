@@ -62,27 +62,44 @@ Admin panel: **`/admin`** · Customer portal: **`/account/dashboard`**
 
 ---
 
-## What's included (Phase 1)
+## What's included
 
 **Dynamic public website** — faithful to the template, fully DB-driven:
 Home (15 editable sections), About, Services + details, Pricing, Team + details,
-Gallery, FAQ, Blog + details + comments, Contact, Booking, Search, generic CMS
-pages (Privacy, Terms, Careers), 404.
+Gallery, FAQ, Blog + details + comments, Contact, Booking, Order Tracking,
+Search, Shop (catalog / product / cart / wishlist / checkout), generic CMS pages
+(Privacy, Terms, Careers), 404.
 
-**Admin CMS** (`/admin`) — dashboard with live stats plus CRUD for: Hero Slides,
-Services, Service Categories, Pricing Plans, Features/Why-Us, Process Steps,
-Counters, Team, Testimonials, FAQs, Gallery, Partners, Blog Posts & Categories,
-Pages, Menus, Users/Staff, Contact Messages, Subscribers — plus a **tabbed Site
-Settings editor** and **Modular Feature Control** (enable/disable any module).
+**Operational core** — online booking → real **Orders** with a configurable
+**16-status workflow**, pricing engine (item totals + pickup/delivery/express
+fees + coupons), public order tracking with timeline, customer order history,
+admin order management (status, rider assignment, payment), branches, delivery
+zones, and a **rider portal**. Status changes fire mail + database notifications.
 
-**Auth** — login, register, forgot/reset password, email verification, role-based
-access (11 roles), customer portal.
+**Payments & wallet** — Paystack & Flutterwave (with a dev-mock fallback when no
+keys are set), offline bank/cash confirmation, customer **wallet** (funding,
+pay-from-wallet, transactions), and admin wallet adjustments.
 
-**REST API** (`/api/v1`) — Sanctum token auth + public content endpoints for the
-Flutter apps (see below).
+**Loyalty, referrals, subscriptions & reviews** — earn points on completed
+orders, redeem to wallet, referral bonuses, recurring subscription plans with a
+`subscriptions:renew` command, and moderated order reviews.
 
-**Nigerian-market** — ₦ currency, Paystack/Flutterwave env config, floating
-WhatsApp + Call-Now buttons, Google Maps embed.
+**Inventory, CRM, shop & reporting** — stock items/suppliers/movements with
+low-stock alerts; CRM leads & complaints; shop products/orders; a reporting
+dashboard (revenue, orders, payments, top services) with **CSV export**.
+
+**Admin CMS** (`/admin`) — dashboard with live stats plus CRUD for every content
+type, a **tabbed Site Settings editor**, and **Modular Feature Control**
+(enable/disable any module without code).
+
+**Auth** — login, register (with referral codes), forgot/reset password, email
+verification, role-based access (11 roles), customer + rider portals.
+
+**REST API** (`/api/v1`) — Sanctum token auth covering content, orders, payments,
+wallet, loyalty, reviews, subscriptions, and rider endpoints for the Flutter apps.
+
+**Nigerian-market** — ₦ currency, Paystack/Flutterwave, floating WhatsApp +
+Call-Now buttons, Google Maps, offline payment verification, delivery zones/LGAs.
 
 ---
 
@@ -108,11 +125,14 @@ Base URL: `/api/v1`. Auth via `Authorization: Bearer <token>`.
 | GET  | `/posts` · `/posts/{slug}` | — | Blog list / detail |
 | GET  | `/pricing` · `/team` · `/faqs` | — | Pricing plans / team / FAQs |
 | GET  | `/pages/{slug}` | — | CMS page content |
-| POST | `/auth/register` | — | Register, returns token |
-| POST | `/auth/login` | — | Login, returns token |
-| GET  | `/auth/user` | ✓ | Current user profile |
-| POST | `/auth/logout` | ✓ | Revoke current token |
-| POST | `/bookings` | ✓ | Create a pickup booking |
+| POST | `/auth/register` · `/auth/login` | — | Register / login, returns token |
+| GET  | `/auth/user` · POST `/auth/logout` | ✓ | Profile / revoke token |
+| GET/POST | `/orders` · GET `/orders/{no}` | ✓ | List / create / track orders |
+| POST | `/orders/{no}/pay` · GET `/payments/{ref}/verify` | ✓ | Pay & verify |
+| GET  | `/wallet` · POST `/wallet/fund` | ✓ | Wallet balance / funding |
+| POST | `/loyalty/redeem` · `/orders/{no}/review` | ✓ | Redeem points / review |
+| GET/POST | `/subscriptions` | ✓ | List / create subscription |
+| GET  | `/rider/orders` · POST `/rider/orders/{no}/status` | ✓ | Rider endpoints |
 
 ```bash
 # Example: login then fetch profile
@@ -138,17 +158,27 @@ curl /api/v1/auth/user -H "Authorization: Bearer $TOKEN"
 
 ---
 
-## Roadmap (subsequent phases)
+## Testing
 
-The data model and module registry already reserve these; they build out on the
-same foundation:
+```bash
+php artisan test
+```
 
-- **Operational core** — full Orders with the 16-status workflow, pickup/delivery
-  scheduling, rider assignment & tracking.
-- **Commerce** — Shop products/cart/checkout, Wallet, Loyalty & Referrals,
-  Subscriptions, Paystack/Flutterwave payment processing & webhooks.
-- **Operations** — Multi-branch, Inventory, CRM, Staff/HR, Reporting & exports.
-- **Flutter apps** — Customer & Rider apps consuming the REST API.
+52 feature tests cover the public site, RBAC, module gating, the order workflow,
+payments/wallet, loyalty/referrals/subscriptions/reviews, and shop/inventory/
+reporting.
+
+## Roadmap
+
+The web platform and REST API are complete across all planned modules. Remaining
+work is external to this repository:
+
+- **Flutter apps** — Customer & Rider mobile apps consuming the `/api/v1` REST API
+  (the backend endpoints are ready).
+- **Live payment keys** — add real Paystack/Flutterwave keys in Admin → Settings
+  to switch the gateways out of dev-mock mode; wire provider webhooks for
+  asynchronous confirmation.
+- **Staff app & advanced HR/payroll** — the roles and structure are in place.
 
 ---
 
