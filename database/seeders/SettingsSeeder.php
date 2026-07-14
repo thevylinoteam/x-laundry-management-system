@@ -43,6 +43,13 @@ class SettingsSeeder extends Seeder
             ['general', 'currency', 'NGN', 'text'],
             ['general', 'currency_symbol', '₦', 'text'],
 
+            // Payments
+            ['payments', 'paystack_public_key', '', 'text'],
+            ['payments', 'paystack_secret_key', '', 'text'],
+            ['payments', 'flutterwave_public_key', '', 'text'],
+            ['payments', 'flutterwave_secret_key', '', 'text'],
+            ['payments', 'bank_details', "Bank: GTBank\nAccount Name: X-Laundry Ltd\nAccount Number: 0123456789", 'textarea'],
+
             // Order pricing & coupon engine
             ['orders', 'pickup_fee', '500', 'number'],
             ['orders', 'delivery_fee', '500', 'number'],

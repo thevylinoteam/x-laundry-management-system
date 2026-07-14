@@ -41,6 +41,7 @@
 
         <div class="nav-label">Operations</div>
         <a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"><i class="fa-solid fa-box"></i> Orders</a>
+        <a href="{{ route('admin.payments.index') }}" class="{{ request()->routeIs('admin.payments.*') ? 'active' : '' }}"><i class="fa-solid fa-credit-card"></i> Payments</a>
         @if (module_enabled('branches'))
             <a href="{{ route('admin.branches.index') }}" class="{{ request()->routeIs('admin.branches.*') ? 'active' : '' }}"><i class="fa-solid fa-code-branch"></i> Branches</a>
         @endif

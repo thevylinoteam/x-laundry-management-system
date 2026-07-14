@@ -61,6 +61,11 @@ Route::middleware(['auth', 'staff'])->prefix('admin')->name('admin.')->group(fun
     Route::post('orders/{order:order_number}/rider', [OrderController::class, 'assignRider'])->name('orders.rider');
     Route::post('orders/{order:order_number}/payment', [OrderController::class, 'updatePayment'])->name('orders.payment');
 
+    // Payments
+    Route::get('payments', [\App\Http\Controllers\Admin\PaymentController::class, 'index'])->name('payments.index');
+    Route::post('payments/{payment}/confirm', [\App\Http\Controllers\Admin\PaymentController::class, 'confirm'])->name('payments.confirm');
+    Route::post('wallet/adjust', [\App\Http\Controllers\Admin\PaymentController::class, 'adjustWallet'])->name('wallet.adjust');
+
     // Branches & delivery zones
     foreach ([
         'branches' => BranchController::class,

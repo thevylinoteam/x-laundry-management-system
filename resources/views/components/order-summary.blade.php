@@ -24,6 +24,11 @@
                     <tr class="fw-bold border-top"><td>Total</td><td class="text-end">{{ money($order->total) }}</td></tr>
                 </tbody>
             </table>
+            @auth
+                @if ($order->user_id === auth()->id() && $order->payment_status !== 'paid' && $order->status !== 'cancelled')
+                    <a href="{{ route('order.pay', $order) }}" class="th-btn w-100 text-center">Pay {{ money($order->total) }}</a>
+                @endif
+            @endauth
             <hr>
             <div class="row small">
                 <div class="col-6 mb-2"><strong>Pickup</strong><br>{{ $order->pickup_address }}<br>{{ optional($order->pickup_date)->format('d M Y') }} {{ $order->pickup_time }}</div>

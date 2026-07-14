@@ -25,7 +25,7 @@ class ModuleSeeder extends Seeder
             ['shop', 'Shop / Store', 'features', false, false, 'fa-cart-shopping'],
             ['booking', 'Online Booking', 'features', true, true, 'fa-calendar-check'],
             ['orders', 'Order Management', 'features', true, true, 'fa-box'],
-            ['wallet', 'Customer Wallet', 'features', false, false, 'fa-wallet'],
+            ['wallet', 'Customer Wallet', 'features', true, false, 'fa-wallet'],
             ['loyalty', 'Loyalty & Referrals', 'features', false, false, 'fa-gift'],
             ['subscriptions', 'Subscription Plans', 'features', false, false, 'fa-rotate'],
             ['riders', 'Rider Management', 'features', false, false, 'fa-motorcycle'],

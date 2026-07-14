@@ -4,6 +4,9 @@
         <ul>
             <li class="{{ request()->routeIs('customer.dashboard') ? 'active' : '' }}"><a href="{{ route('customer.dashboard') }}"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
             <li class="{{ request()->routeIs('customer.orders') ? 'active' : '' }}"><a href="{{ route('customer.orders') }}"><i class="fa-solid fa-box"></i> My Orders</a></li>
+            @if (module_enabled('wallet'))
+                <li class="{{ request()->routeIs('customer.wallet') ? 'active' : '' }}"><a href="{{ route('customer.wallet') }}"><i class="fa-solid fa-wallet"></i> Wallet</a></li>
+            @endif
             <li class="{{ request()->routeIs('customer.profile') ? 'active' : '' }}"><a href="{{ route('customer.profile') }}"><i class="fa-solid fa-user"></i> Profile</a></li>
             <li><a href="{{ route('booking.create') }}"><i class="fa-solid fa-calendar-check"></i> Schedule Pickup</a></li>
             <li>

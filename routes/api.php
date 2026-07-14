@@ -40,6 +40,12 @@ Route::prefix('v1')->name('api.')->group(function () {
         Route::post('orders', [OrderController::class, 'store'])->name('orders.store');
         Route::get('orders/{order:order_number}', [OrderController::class, 'show'])->name('orders.show');
 
+        // Payments & wallet
+        Route::post('orders/{order:order_number}/pay', [\App\Http\Controllers\Api\PaymentController::class, 'payOrder'])->name('orders.pay');
+        Route::get('payments/{reference}/verify', [\App\Http\Controllers\Api\PaymentController::class, 'verify'])->name('payments.verify');
+        Route::get('wallet', [\App\Http\Controllers\Api\PaymentController::class, 'wallet'])->name('wallet');
+        Route::post('wallet/fund', [\App\Http\Controllers\Api\PaymentController::class, 'fundWallet'])->name('wallet.fund');
+
         // Rider
         Route::get('rider/orders', [RiderController::class, 'orders'])->name('rider.orders');
         Route::post('rider/orders/{order:order_number}/status', [RiderController::class, 'updateStatus'])->name('rider.status');

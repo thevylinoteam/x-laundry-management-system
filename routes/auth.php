@@ -45,6 +45,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/profile', [DashboardController::class, 'profile'])->name('profile');
     });
 
+    // Payments & wallet
+    Route::get('/orders/{order:order_number}/pay', [\App\Http\Controllers\PaymentController::class, 'pay'])->name('order.pay');
+    Route::post('/orders/{order:order_number}/pay', [\App\Http\Controllers\PaymentController::class, 'process'])->name('order.pay.process');
+    Route::get('/payment/callback', [\App\Http\Controllers\PaymentController::class, 'callback'])->name('payment.callback');
+    Route::get('/account/wallet', [\App\Http\Controllers\WalletController::class, 'index'])->name('customer.wallet');
+    Route::post('/account/wallet/fund', [\App\Http\Controllers\WalletController::class, 'fund'])->name('customer.wallet.fund');
+
     // Rider portal
     Route::prefix('rider')->name('rider.')->group(function () {
         Route::get('/', [\App\Http\Controllers\Rider\DashboardController::class, 'index'])->name('dashboard');
