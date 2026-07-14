@@ -2,23 +2,37 @@
 
 namespace App\Providers;
 
+use App\Models\Menu;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        Paginator::useBootstrapFive();
+
+        // Share navigation + branding with every public-facing view. Guarded by
+        // Schema::hasTable so the app still boots before migrations run.
+        View::composer(['layouts.app', 'partials.*'], function ($view) {
+            if (! Schema::hasTable('menus')) {
+                $view->with(['primaryMenu' => null, 'footerServicesMenu' => null, 'footerLinksMenu' => null]);
+
+                return;
+            }
+
+            $view->with([
+                'primaryMenu' => Menu::location('primary'),
+                'footerServicesMenu' => Menu::location('footer_services'),
+                'footerLinksMenu' => Menu::location('footer_links'),
+            ]);
+        });
     }
 }
