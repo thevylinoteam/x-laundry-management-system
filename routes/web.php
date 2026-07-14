@@ -60,3 +60,4 @@ Route::get('/search', [SearchController::class, 'index'])->name('search');
 Route::get('/p/{page:slug}', [PageController::class, 'show'])->name('pages.show');
 
 require __DIR__.'/auth.php';
+require __DIR__.'/admin.php';

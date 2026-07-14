@@ -1,0 +1,78 @@
+<?php
+
+use App\Http\Controllers\Admin\BlogCategoryController;
+use App\Http\Controllers\Admin\CounterController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\FeatureController;
+use App\Http\Controllers\Admin\GalleryController;
+use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\ModuleController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\PartnerController;
+use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\PricingPlanController;
+use App\Http\Controllers\Admin\ProcessStepController;
+use App\Http\Controllers\Admin\ServiceCategoryController;
+use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SliderController;
+use App\Http\Controllers\Admin\SubscriberController;
+use App\Http\Controllers\Admin\TeamController;
+use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\Admin\UserController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth', 'staff'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Config-driven CRUD resources (share the generic ResourceController engine).
+    $resources = [
+        'sliders' => SliderController::class,
+        'services' => ServiceController::class,
+        'service-categories' => ServiceCategoryController::class,
+        'pricing-plans' => PricingPlanController::class,
+        'features' => FeatureController::class,
+        'process-steps' => ProcessStepController::class,
+        'counters' => CounterController::class,
+        'team' => TeamController::class,
+        'testimonials' => TestimonialController::class,
+        'faqs' => FaqController::class,
+        'galleries' => GalleryController::class,
+        'partners' => PartnerController::class,
+        'posts' => PostController::class,
+        'blog-categories' => BlogCategoryController::class,
+        'pages' => PageController::class,
+    ];
+
+    foreach ($resources as $slug => $controller) {
+        Route::post("$slug/{id}/toggle", [$controller, 'toggle'])->name("$slug.toggle");
+        Route::resource($slug, $controller)->except('show')->parameters([$slug => 'id']);
+    }
+
+    // Settings
+    Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
+    Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
+
+    // Modules (feature toggles)
+    Route::get('modules', [ModuleController::class, 'index'])->name('modules.index');
+    Route::post('modules/{module}/toggle', [ModuleController::class, 'toggle'])->name('modules.toggle');
+
+    // Menus
+    Route::get('menus', [MenuController::class, 'index'])->name('menus.index');
+    Route::get('menus/{menu}', [MenuController::class, 'show'])->name('menus.show');
+    Route::post('menus/{menu}/items', [MenuController::class, 'storeItem'])->name('menus.items.store');
+    Route::put('menu-items/{item}', [MenuController::class, 'updateItem'])->name('menus.items.update');
+    Route::delete('menu-items/{item}', [MenuController::class, 'destroyItem'])->name('menus.items.destroy');
+
+    // Messages & subscribers
+    Route::get('messages', [MessageController::class, 'index'])->name('messages.index');
+    Route::get('messages/{message}', [MessageController::class, 'show'])->name('messages.show');
+    Route::delete('messages/{message}', [MessageController::class, 'destroy'])->name('messages.destroy');
+    Route::get('subscribers', [SubscriberController::class, 'index'])->name('subscribers.index');
+    Route::delete('subscribers/{subscriber}', [SubscriberController::class, 'destroy'])->name('subscribers.destroy');
+
+    // Users & staff
+    Route::resource('users', UserController::class)->except('show');
+});
