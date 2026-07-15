@@ -133,6 +133,13 @@ Base URL: `/api/v1`. Auth via `Authorization: Bearer <token>`.
 | POST | `/loyalty/redeem` · `/orders/{no}/review` | ✓ | Redeem points / review |
 | GET/POST | `/subscriptions` | ✓ | List / create subscription |
 | GET  | `/rider/orders` · POST `/rider/orders/{no}/status` | ✓ | Rider endpoints |
+| POST | `/webhooks/paystack` · `/webhooks/flutterwave` | sig | Gateway webhooks (async payment confirmation) |
+
+**Webhooks:** point your Paystack dashboard at `/{APP_URL}/api/v1/webhooks/paystack`
+(verified via HMAC-SHA512 of the body with your secret key) and Flutterwave at
+`/{APP_URL}/api/v1/webhooks/flutterwave` (verified via the *Secret hash* you set
+in the dashboard and save under Admin → Settings as `flutterwave_webhook_hash`).
+Both are idempotent — safe to retry.
 
 ```bash
 # Example: login then fetch profile

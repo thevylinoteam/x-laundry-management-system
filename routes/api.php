@@ -26,6 +26,10 @@ Route::prefix('v1')->name('api.')->group(function () {
     Route::get('faqs', [ContentController::class, 'faqs'])->name('faqs');
     Route::get('pages/{page:slug}', [ContentController::class, 'page'])->name('pages.show');
 
+    // Payment gateway webhooks (signature-verified, unauthenticated)
+    Route::post('webhooks/paystack', [\App\Http\Controllers\Api\WebhookController::class, 'paystack'])->name('webhooks.paystack');
+    Route::post('webhooks/flutterwave', [\App\Http\Controllers\Api\WebhookController::class, 'flutterwave'])->name('webhooks.flutterwave');
+
     // Auth
     Route::post('auth/register', [AuthController::class, 'register'])->name('auth.register');
     Route::post('auth/login', [AuthController::class, 'login'])->name('auth.login');
