@@ -25,6 +25,7 @@ class ServiceController extends Controller
                 ->where('service_category_id', $service->service_category_id)
                 ->ordered()->limit(3)->get(),
             'categories' => ServiceCategory::active()->ordered()->get(),
+            'reviews' => \App\Models\Review::approved()->where('service_id', $service->id)->latest()->limit(6)->get(),
         ]);
     }
 }

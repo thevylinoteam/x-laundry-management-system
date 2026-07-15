@@ -30,7 +30,18 @@
                             <div class="col-md-4"><label>Quantity</label><input type="number" name="quantity" class="form-control" value="{{ old('quantity', 1) }}" min="1" required></div>
                             <div class="col-md-4"><label>Pickup Date</label><input type="date" name="pickup_date" class="form-control" value="{{ old('pickup_date', now()->addDay()->toDateString()) }}" required></div>
                             <div class="col-md-4"><label>Pickup Time</label><input type="text" name="pickup_time" class="form-control" placeholder="e.g. 10:00 AM" value="{{ old('pickup_time') }}"></div>
-                            <div class="col-md-6"><label>Pickup Address</label><input type="text" name="pickup_address" class="form-control" value="{{ old('pickup_address') }}" required></div>
+                            @if ($addresses->isNotEmpty())
+                                <div class="col-12">
+                                    <label>Use a saved address</label>
+                                    <select class="form-select" id="savedAddress">
+                                        <option value="">— Choose saved address —</option>
+                                        @foreach ($addresses as $addr)
+                                            <option value="{{ $addr->fullAddress() }}">{{ $addr->label ?: ucfirst($addr->type) }} — {{ $addr->fullAddress() }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            @endif
+                            <div class="col-md-6"><label>Pickup Address</label><input type="text" name="pickup_address" id="pickupAddress" class="form-control" value="{{ old('pickup_address') }}" required></div>
                             <div class="col-md-6"><label>Delivery Address <small class="text-muted">(leave blank to use pickup)</small></label><input type="text" name="delivery_address" class="form-control" value="{{ old('delivery_address') }}"></div>
                             <div class="col-md-6">
                                 <label>Payment Method</label>
@@ -51,3 +62,11 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+<script>
+    document.getElementById('savedAddress')?.addEventListener('change', function () {
+        if (this.value) document.getElementById('pickupAddress').value = this.value;
+    });
+</script>
+@endpush

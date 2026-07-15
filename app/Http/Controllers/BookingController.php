@@ -17,6 +17,7 @@ class BookingController extends Controller
     {
         return view('pages.booking', [
             'services' => Service::active()->ordered()->get(),
+            'addresses' => auth()->check() ? auth()->user()->addresses()->get() : collect(),
         ]);
     }
 

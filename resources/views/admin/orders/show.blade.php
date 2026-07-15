@@ -60,6 +60,9 @@
                 <button class="btn btn-outline-primary btn-sm w-100">Assign</button>
             </form>
         </div>
+        <div class="xl-card mb-3">
+            <a href="{{ route('order.receipt', $order) }}" target="_blank" class="btn btn-outline-secondary btn-sm w-100"><i class="fa-solid fa-file-arrow-down"></i> View / Print Receipt</a>
+        </div>
         <div class="xl-card">
             <h6>Payment</h6>
             <form method="POST" action="{{ route('admin.orders.payment', $order) }}">

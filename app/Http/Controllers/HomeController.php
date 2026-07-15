@@ -54,10 +54,29 @@ class HomeController extends Controller
             'team' => TeamMember::active()->ordered()->limit(8)->get(),
             'faqs' => Faq::active()->ordered()->limit(6)->get(),
             'counters' => Counter::active()->ordered()->get(),
-            'testimonials' => Testimonial::active()->ordered()->get(),
+            'testimonials' => $this->testimonials(),
             'pricingPlans' => PricingPlan::active()->ordered()->limit(3)->get(),
             'partners' => Partner::active()->ordered()->get(),
             'posts' => Post::published()->latestFirst()->limit(3)->get(),
         ];
+    }
+
+    /**
+     * Curated testimonials plus real approved customer reviews, shaped to the
+     * same accessors the testimonial slider expects.
+     */
+    protected function testimonials()
+    {
+        $curated = Testimonial::active()->ordered()->get();
+
+        $fromReviews = \App\Models\Review::approved()->latest()->limit(6)->get()->map(fn ($r) => (object) [
+            'avatar' => null,
+            'rating' => $r->rating,
+            'content' => $r->body,
+            'name' => $r->author_name ?: 'Verified Customer',
+            'role' => 'Verified Customer',
+        ]);
+
+        return $curated->concat($fromReviews);
     }
 }

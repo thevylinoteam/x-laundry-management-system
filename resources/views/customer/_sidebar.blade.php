@@ -10,6 +10,7 @@
             @if (module_enabled('subscriptions'))
                 <li class="{{ request()->routeIs('customer.subscriptions') ? 'active' : '' }}"><a href="{{ route('customer.subscriptions') }}"><i class="fa-solid fa-rotate"></i> Subscriptions</a></li>
             @endif
+            <li class="{{ request()->routeIs('customer.addresses') ? 'active' : '' }}"><a href="{{ route('customer.addresses') }}"><i class="fa-solid fa-location-dot"></i> Addresses</a></li>
             <li class="{{ request()->routeIs('customer.profile') ? 'active' : '' }}"><a href="{{ route('customer.profile') }}"><i class="fa-solid fa-user"></i> Profile</a></li>
             <li><a href="{{ route('booking.create') }}"><i class="fa-solid fa-calendar-check"></i> Schedule Pickup</a></li>
             <li>

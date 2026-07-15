@@ -25,6 +25,9 @@
                 </tbody>
             </table>
             @auth
+                @if ($order->user_id === auth()->id() || auth()->user()->isStaff())
+                    <a href="{{ route('order.receipt', $order) }}" target="_blank" class="th-btn style3 w-100 text-center mb-2"><i class="fa-solid fa-file-arrow-down"></i> View / Download Receipt</a>
+                @endif
                 @if ($order->user_id === auth()->id() && $order->payment_status !== 'paid' && $order->status !== 'cancelled')
                     <a href="{{ route('order.pay', $order) }}" class="th-btn w-100 text-center">Pay {{ money($order->total) }}</a>
                 @endif

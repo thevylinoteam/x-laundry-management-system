@@ -43,7 +43,19 @@ Route::middleware('auth')->group(function () {
         Route::get('/orders', [DashboardController::class, 'orders'])->name('orders');
         Route::get('/orders/{order:order_number}', [DashboardController::class, 'showOrder'])->name('orders.show');
         Route::get('/profile', [DashboardController::class, 'profile'])->name('profile');
+        Route::put('/profile', [DashboardController::class, 'updateProfile'])->name('profile.update');
+        Route::put('/password', [DashboardController::class, 'updatePassword'])->name('password.update');
+
+        // Address book
+        Route::get('/addresses', [\App\Http\Controllers\Customer\AddressController::class, 'index'])->name('addresses');
+        Route::post('/addresses', [\App\Http\Controllers\Customer\AddressController::class, 'store'])->name('addresses.store');
+        Route::put('/addresses/{address}', [\App\Http\Controllers\Customer\AddressController::class, 'update'])->name('addresses.update');
+        Route::delete('/addresses/{address}', [\App\Http\Controllers\Customer\AddressController::class, 'destroy'])->name('addresses.destroy');
+        Route::post('/addresses/{address}/default', [\App\Http\Controllers\Customer\AddressController::class, 'setDefault'])->name('addresses.default');
     });
+
+    // PDF receipt/invoice (owner or staff)
+    Route::get('/orders/{order:order_number}/receipt', [\App\Http\Controllers\InvoiceController::class, 'order'])->name('order.receipt');
 
     // Reviews, loyalty & subscriptions
     Route::post('/account/orders/{order:order_number}/review', [\App\Http\Controllers\ReviewController::class, 'store'])->name('order.review');

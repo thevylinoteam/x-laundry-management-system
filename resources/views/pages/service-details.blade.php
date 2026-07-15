@@ -42,6 +42,8 @@
                         </div>
                     </div>
 
+                    <x-reviews :reviews="$reviews" title="What Customers Say" />
+
                     @if ($related->isNotEmpty())
                         <h3 class="mt-5 mb-4">Related Services</h3>
                         <div class="row gy-4">
