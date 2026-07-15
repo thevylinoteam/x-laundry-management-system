@@ -5,7 +5,10 @@ namespace App\Providers;
 use App\Models\Menu;
 use App\Models\Order;
 use App\Observers\OrderObserver;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -21,6 +24,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
         Order::observe(OrderObserver::class);
+
+        // Per-user (fallback per-IP) throttle for the mobile API.
+        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)
+            ->by($request->user()?->id ?: $request->ip()));
 
         // Share navigation + branding with every public-facing view. Guarded by
         // Schema::hasTable so the app still boots before migrations run.

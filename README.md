@@ -165,14 +165,26 @@ curl /api/v1/auth/user -H "Authorization: Bearer $TOKEN"
 
 ---
 
+## Security
+
+- **Rate limiting** — web login locks out after 5 failed attempts (per email+IP);
+  API auth is throttled to 10 req/min and authenticated API routes to 60 req/min
+  per user.
+- **RBAC** — 11 roles; admin/staff areas gated by middleware, resource ownership
+  checks throughout the customer/rider portals.
+- **Webhooks** — signature-verified (HMAC / secret-hash) and idempotent.
+- **Uploads** — validated (image/size) and stored on the public disk via
+  `storage:link`.
+
 ## Testing
 
 ```bash
 php artisan test
 ```
 
-52 feature tests cover the public site, RBAC, module gating, the order workflow,
-payments/wallet, loyalty/referrals/subscriptions/reviews, and shop/inventory/
+68 feature tests cover the public site, RBAC, module gating, the order workflow,
+payments/wallet/webhooks, rate limiting, loyalty/referrals/subscriptions/reviews,
+and shop/inventory/
 reporting.
 
 ## Roadmap

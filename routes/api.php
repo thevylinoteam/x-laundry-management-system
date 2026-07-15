@@ -30,12 +30,14 @@ Route::prefix('v1')->name('api.')->group(function () {
     Route::post('webhooks/paystack', [\App\Http\Controllers\Api\WebhookController::class, 'paystack'])->name('webhooks.paystack');
     Route::post('webhooks/flutterwave', [\App\Http\Controllers\Api\WebhookController::class, 'flutterwave'])->name('webhooks.flutterwave');
 
-    // Auth
-    Route::post('auth/register', [AuthController::class, 'register'])->name('auth.register');
-    Route::post('auth/login', [AuthController::class, 'login'])->name('auth.login');
+    // Auth — throttled to blunt credential-stuffing / brute force.
+    Route::middleware('throttle:10,1')->group(function () {
+        Route::post('auth/register', [AuthController::class, 'register'])->name('auth.register');
+        Route::post('auth/login', [AuthController::class, 'login'])->name('auth.login');
+    });
 
-    // Authenticated (Sanctum token)
-    Route::middleware('auth:sanctum')->group(function () {
+    // Authenticated (Sanctum token) — 60 req/min per user.
+    Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::get('auth/user', [AuthController::class, 'user'])->name('auth.user');
         Route::post('auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
 

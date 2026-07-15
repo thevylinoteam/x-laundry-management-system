@@ -5,9 +5,15 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class AuthenticatedSessionController extends Controller
 {
+    /** Failed attempts allowed before a temporary lockout. */
+    private const MAX_ATTEMPTS = 5;
+
     public function create()
     {
         return view('auth.login');
@@ -20,7 +26,11 @@ class AuthenticatedSessionController extends Controller
             'password' => ['required'],
         ]);
 
+        $this->ensureNotRateLimited($request);
+
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+            RateLimiter::hit($this->throttleKey($request));
+
             return back()->withInput($request->only('email'))
                 ->withErrors(['email' => 'These credentials do not match our records.']);
         }
@@ -31,10 +41,30 @@ class AuthenticatedSessionController extends Controller
             return back()->withErrors(['email' => 'Your account has been deactivated.']);
         }
 
+        RateLimiter::clear($this->throttleKey($request));
         $request->session()->regenerate();
         $request->user()->forceFill(['last_login_at' => now()])->save();
 
         return redirect()->intended($this->redirectPath($request));
+    }
+
+    /** Throttle repeated failed logins per email + IP. */
+    private function ensureNotRateLimited(Request $request): void
+    {
+        if (! RateLimiter::tooManyAttempts($this->throttleKey($request), self::MAX_ATTEMPTS)) {
+            return;
+        }
+
+        $seconds = RateLimiter::availableIn($this->throttleKey($request));
+
+        throw ValidationException::withMessages([
+            'email' => "Too many login attempts. Please try again in {$seconds} seconds.",
+        ]);
+    }
+
+    private function throttleKey(Request $request): string
+    {
+        return Str::transliterate(Str::lower($request->input('email')).'|'.$request->ip());
     }
 
     public function destroy(Request $request)
