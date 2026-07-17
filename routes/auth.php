@@ -37,8 +37,8 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-    // Customer portal
-    Route::prefix('account')->name('customer.')->group(function () {
+    // Customer portal — requires a verified email address.
+    Route::prefix('account')->name('customer.')->middleware('verified')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/orders', [DashboardController::class, 'orders'])->name('orders');
         Route::get('/orders/{order:order_number}', [DashboardController::class, 'showOrder'])->name('orders.show');

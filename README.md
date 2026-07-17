@@ -187,6 +187,23 @@ payments/wallet/webhooks, rate limiting, loyalty/referrals/subscriptions/reviews
 and shop/inventory/
 reporting.
 
+## Deploying
+
+See **[DEPLOYMENT.md](DEPLOYMENT.md)** for the full go-live guide, and use the
+`.env.production.example` template. The gate is:
+
+```bash
+php artisan xlaundry:production-check   # must exit 0
+```
+
+It blocks on: `APP_DEBUG=true`, a localhost `APP_URL`, no payment gateway keys
+(mock mode auto-approves payments — the app refuses this in production),
+unroutable mail, missing storage link, or an admin still using the demo password.
+
+> Seed production with `php artisan db:seed --class=ProductionSeeder --force`
+> (scaffolding + one generated-password admin). `DatabaseSeeder` is the **demo**
+> seeder — it creates accounts with the password `password`; never run it live.
+
 ## Roadmap
 
 The web platform and REST API are complete across all planned modules. Remaining

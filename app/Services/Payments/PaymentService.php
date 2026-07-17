@@ -15,10 +15,21 @@ class PaymentService
 
     public function gateway(string $name): PaymentGateway
     {
-        return match ($name) {
+        $gateway = match ($name) {
             'flutterwave' => new FlutterwaveGateway(),
             default => new PaystackGateway(),
         };
+
+        // Dev-mock mode auto-approves payments — never let that happen in
+        // production. Fail loudly instead of marking orders paid for free.
+        if ($gateway->isMock() && app()->environment('production')) {
+            throw new \RuntimeException(
+                "Payment gateway [{$name}] has no API keys configured. "
+                .'Set live credentials in Admin → Settings before accepting payments.'
+            );
+        }
+
+        return $gateway;
     }
 
     /** Create a pending payment for an order. */
