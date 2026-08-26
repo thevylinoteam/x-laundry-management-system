@@ -1,223 +1,202 @@
-# X-Laundry — Laundry & Dry Cleaning Management System
+<h1 align="center">X-Laundry — Laundry & Dry Cleaning Management System</h1>
 
-A cloud-ready **Laundry Business Management Platform** built on **Laravel 13**,
-Blade + **Bootstrap 5**, and **SQLite** (with optional MySQL). The public website
-is a fully dynamic CMS reproduction of the *Laun* HTML template, backed by an
-admin panel where **every page, section, image, price, and setting is editable
-without touching code**, plus a **Sanctum-secured REST API** ready for the
-X-Laundry Flutter customer & rider apps.
+<p align="center">
+  A cloud-ready, multi-branch laundry business platform built with Laravel 13 —
+  dynamic CMS website, full admin panel, online booking, rider logistics,
+  payments &amp; wallet, and a Sanctum REST API for mobile apps.
+</p>
 
-Designed for the **Nigerian market**: Naira (₦) currency, Paystack/Flutterwave
-config, WhatsApp click-to-chat and Call-Now buttons, and offline-payment-ready
-architecture.
-
----
-
-## Tech stack
-
-| Layer     | Choice |
-|-----------|--------|
-| Framework | Laravel 13 (PHP 8.3) |
-| Frontend  | Blade + Bootstrap 5 (original template CSS/JS preserved 1:1) |
-| Database  | SQLite by default · MySQL optional |
-| Auth      | Session auth (web) + Laravel Sanctum tokens (API) |
-| Caching   | Settings & module flags cached; queue/cache drivers configurable |
+<p align="center">
+  <img alt="Laravel" src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white">
+  <img alt="PHP" src="https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white">
+  <img alt="Bootstrap" src="https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white">
+  <img alt="Sanctum" src="https://img.shields.io/badge/API-Laravel%20Sanctum-FF2D20">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-73%20passing-2ea44f">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+</p>
 
 ---
 
-## Quick start
+## 📋 Overview
+
+**X-Laundry** is a complete laundry & dry-cleaning management platform designed
+for the **Nigerian market**. It is not just a website — it runs the whole
+business: a fully editable marketing site, online booking that turns into real
+orders moving through a **16-stage fulfilment workflow**, pickup & delivery with
+a **rider portal**, **Paystack/Flutterwave** payments with wallet and webhooks,
+loyalty & subscriptions, an e-commerce shop, inventory, CRM, and reporting.
+
+Every page, price, service, and setting is editable from the admin panel — and
+every major feature is a **toggleable module**, so the same codebase scales from
+a single neighbourhood shop to a multi-branch franchise. A **Sanctum-secured REST
+API** powers future Flutter customer & rider apps.
+
+## ✨ Features
+
+- **Dynamic CMS website** — homepage (15 editable sections), services, pricing, team, gallery, blog, FAQ, contact — all database-driven, no code edits needed.
+- **Admin panel** — dashboard with live KPIs + CRUD for every content type, a tabbed **Site Settings** editor, and **modular feature toggles**.
+- **Authentication & RBAC** — register/login/verify/reset, **11 roles** (super-admin → rider → customer), customer & rider portals.
+- **Online booking → Orders** — pricing engine (item + pickup/delivery/express fees + coupons) and a configurable **16-status workflow** with live tracking.
+- **Pickup & delivery** — branches, delivery zones (by LGA), rider assignment, and a dedicated **rider portal** + API.
+- **Payments & wallet** — **Paystack** & **Flutterwave** (with signature-verified, idempotent **webhooks**), offline bank/cash confirmation, customer wallet.
+- **Loyalty, referrals & subscriptions** — earn/redeem points, referral bonuses, recurring plans with automated renewals.
+- **E-commerce shop** — product catalogue, cart, wishlist, checkout, stock control.
+- **Operations** — inventory (stock movements + low-stock alerts), CRM (leads & complaints), reviews with moderation.
+- **Reporting** — revenue, orders, payments & top-services dashboard with **CSV export**.
+- **Nigerian market** — ₦ currency, WhatsApp click-to-chat, Call-Now, Google Maps, offline payment verification.
+- **Production-grade** — rate limiting, queued notifications, a `production-check` preflight command, and a full deployment guide.
+
+## 🛠️ Technology Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | **Laravel 13** (PHP 8.3) |
+| Frontend | **Blade + Bootstrap 5**, Vite asset pipeline |
+| API | **Laravel Sanctum** (token auth) — 32 endpoints |
+| Database | **SQLite** by default · **MySQL** optional |
+| Auth | Session (web) + Sanctum (API), role-based access |
+| Queue / Cache | Database drivers (configurable) — queued notifications |
+| Payments | Paystack, Flutterwave (webhooks) |
+| Testing | PHPUnit — **73 feature tests** |
+
+**By the numbers:** 45 Eloquent models · 73 controllers · 21 migrations · 76 Blade views · 147 routes.
+
+## 📦 Requirements
+
+- PHP **8.3+** with extensions: `pdo`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `bcmath`, `fileinfo`
+- **Composer 2.x**
+- **Node.js 18+** & npm (asset build)
+- SQLite (default) or MySQL 8+
+
+## 🚀 Installation
 
 ```bash
-# 1. Install PHP dependencies
+# 1. Clone
+git clone https://github.com/seunoseya44-tech/x-laundry-management-system.git
+cd x-laundry-management-system
+
+# 2. PHP dependencies
 composer install
 
-# 2. Environment
+# 3. Environment
 cp .env.example .env
 php artisan key:generate
 
-# 3. Database (SQLite is the default; the file is created automatically)
+# 4. Frontend assets
+npm install && npm run build
+
+# 5. Database (SQLite is pre-configured)
+touch database/database.sqlite
 php artisan migrate --seed
 
-# 4. Link storage for uploaded media
+# 6. Storage symlink (for uploads)
 php artisan storage:link
-
-# 5. Serve
-php artisan serve
 ```
 
-Visit **http://127.0.0.1:8000**.
-
-### Demo accounts (seeded)
-
-| Role        | Email                    | Password   |
-|-------------|--------------------------|------------|
-| Super Admin | `admin@xlaundry.com`     | `password` |
-| Customer    | `customer@xlaundry.com`  | `password` |
-| Rider       | `rider@xlaundry.com`     | `password` |
-
-Admin panel: **`/admin`** · Customer portal: **`/account/dashboard`**
-
-> See [INSTALL.md](INSTALL.md) for shared-hosting (Namecheap), MySQL, and
-> production deployment instructions.
-
----
-
-## What's included
-
-**Dynamic public website** — faithful to the template, fully DB-driven:
-Home (15 editable sections), About, Services + details, Pricing, Team + details,
-Gallery, FAQ, Blog + details + comments, Contact, Booking, Order Tracking,
-Search, Shop (catalog / product / cart / wishlist / checkout), generic CMS pages
-(Privacy, Terms, Careers), 404.
-
-**Operational core** — online booking → real **Orders** with a configurable
-**16-status workflow**, pricing engine (item totals + pickup/delivery/express
-fees + coupons), public order tracking with timeline, customer order history,
-admin order management (status, rider assignment, payment), branches, delivery
-zones, and a **rider portal**. Status changes fire mail + database notifications.
-
-**Payments & wallet** — Paystack & Flutterwave (with a dev-mock fallback when no
-keys are set), offline bank/cash confirmation, customer **wallet** (funding,
-pay-from-wallet, transactions), and admin wallet adjustments.
-
-**Loyalty, referrals, subscriptions & reviews** — earn points on completed
-orders, redeem to wallet, referral bonuses, recurring subscription plans with a
-`subscriptions:renew` command, and moderated order reviews.
-
-**Inventory, CRM, shop & reporting** — stock items/suppliers/movements with
-low-stock alerts; CRM leads & complaints; shop products/orders; a reporting
-dashboard (revenue, orders, payments, top services) with **CSV export**.
-
-**Admin CMS** (`/admin`) — dashboard with live stats plus CRUD for every content
-type, a **tabbed Site Settings editor**, and **Modular Feature Control**
-(enable/disable any module without code).
-
-**Auth** — login, register (with referral codes), forgot/reset password, email
-verification, role-based access (11 roles), customer + rider portals.
-
-**REST API** (`/api/v1`) — Sanctum token auth covering content, orders, payments,
-wallet, loyalty, reviews, subscriptions, and rider endpoints for the Flutter apps.
-
-**Nigerian-market** — ₦ currency, Paystack/Flutterwave, floating WhatsApp +
-Call-Now buttons, Google Maps, offline payment verification, delivery zones/LGAs.
-
----
-
-## Modular feature control
-
-Every major feature is a row in the `modules` table. The Super Admin toggles any
-module on/off at **Admin → Modules** with no code changes. Templates and menus
-call `module_enabled('key')`; controllers `abort_unless(module_enabled('shop'))`.
-Core modules can't be disabled. This lets the platform scale from a single
-neighborhood laundry to a multi-branch enterprise using only the features needed.
-
----
-
-## REST API (v1)
-
-Base URL: `/api/v1`. Auth via `Authorization: Bearer <token>`.
-
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| GET  | `/home` | — | Aggregated home payload (sliders, featured services, testimonials, counters, pricing, latest posts) |
-| GET  | `/settings` | — | Branding, contact & currency settings |
-| GET  | `/services` · `/services/{slug}` | — | Service list / detail |
-| GET  | `/posts` · `/posts/{slug}` | — | Blog list / detail |
-| GET  | `/pricing` · `/team` · `/faqs` | — | Pricing plans / team / FAQs |
-| GET  | `/pages/{slug}` | — | CMS page content |
-| POST | `/auth/register` · `/auth/login` | — | Register / login, returns token |
-| GET  | `/auth/user` · POST `/auth/logout` | ✓ | Profile / revoke token |
-| GET/POST | `/orders` · GET `/orders/{no}` | ✓ | List / create / track orders |
-| POST | `/orders/{no}/pay` · GET `/payments/{ref}/verify` | ✓ | Pay & verify |
-| GET  | `/wallet` · POST `/wallet/fund` | ✓ | Wallet balance / funding |
-| POST | `/loyalty/redeem` · `/orders/{no}/review` | ✓ | Redeem points / review |
-| GET/POST | `/subscriptions` | ✓ | List / create subscription |
-| GET  | `/rider/orders` · POST `/rider/orders/{no}/status` | ✓ | Rider endpoints |
-| POST | `/webhooks/paystack` · `/webhooks/flutterwave` | sig | Gateway webhooks (async payment confirmation) |
-
-**Webhooks:** point your Paystack dashboard at `/{APP_URL}/api/v1/webhooks/paystack`
-(verified via HMAC-SHA512 of the body with your secret key) and Flutterwave at
-`/{APP_URL}/api/v1/webhooks/flutterwave` (verified via the *Secret hash* you set
-in the dashboard and save under Admin → Settings as `flutterwave_webhook_hash`).
-Both are idempotent — safe to retry.
+### Running locally
 
 ```bash
-# Example: login then fetch profile
-TOKEN=$(curl -s -X POST /api/v1/auth/login -d '{"email":"customer@xlaundry.com","password":"password"}' \
-  -H 'Content-Type: application/json' | jq -r .token)
-curl /api/v1/auth/user -H "Authorization: Bearer $TOKEN"
+php artisan serve        # http://127.0.0.1:8000
+# or the all-in-one dev runner (server + queue + logs + vite):
+composer run dev
 ```
 
----
+## 🔑 Demo Credentials
 
-## Architecture notes
+After `php artisan migrate --seed`, sign in with:
 
-- **`app/helpers.php`** — global helpers: `setting()`, `module_enabled()`,
-  `money()`, `media()`, `theme_asset()`.
-- **`media($path, $fallback)`** — resolves uploaded files (public disk) OR bundled
-  template assets (`assets/…`) OR a fallback, so seeded template content and
-  admin uploads render through one code path.
-- **`ResourceController`** — a config-driven admin CRUD engine; each resource
-  controller only declares its model, labels, table columns and form fields.
-- **View composer** shares navigation menus with every public view.
-- Original template assets live untouched in `Html_Templates/` (reference) and
-  are served from `public/assets/`.
+| Role | Email | Password |
+|------|-------|----------|
+| Super Admin | `admin@xlaundry.com` | `password` |
+| Customer | `customer@xlaundry.com` | `password` |
+| Rider | `rider@xlaundry.com` | `password` |
 
----
+Admin panel: `/admin` · Rider portal: `/rider` · Order tracking: `/track`
 
-## Security
+> ⚠️ Demo data only. For production, seed with
+> `php artisan db:seed --class=ProductionSeeder` (no demo accounts) and run
+> `php artisan xlaundry:production-check` — see **[DEPLOYMENT.md](DEPLOYMENT.md)**.
 
-- **Rate limiting** — web login locks out after 5 failed attempts (per email+IP);
-  API auth is throttled to 10 req/min and authenticated API routes to 60 req/min
-  per user.
-- **RBAC** — 11 roles; admin/staff areas gated by middleware, resource ownership
-  checks throughout the customer/rider portals.
-- **Webhooks** — signature-verified (HMAC / secret-hash) and idempotent.
-- **Uploads** — validated (image/size) and stored on the public disk via
-  `storage:link`.
+## 📸 Screenshots
 
-## Testing
+> Add screenshots to `docs/screenshots/` and they'll render here.
+
+| Homepage | Admin Dashboard |
+|----------|-----------------|
+| _`docs/screenshots/home.png`_ | _`docs/screenshots/admin.png`_ |
+
+| Booking & Tracking | Customer Portal |
+|--------------------|-----------------|
+| _`docs/screenshots/booking.png`_ | _`docs/screenshots/portal.png`_ |
+
+## 🔌 REST API
+
+Base path `/api/v1` — token auth via Sanctum. A selection:
+
+| Method | Endpoint | Auth | Purpose |
+|--------|----------|------|---------|
+| POST | `/auth/register` · `/auth/login` | — | Register / login (throttled) |
+| GET/POST | `/orders` · GET `/orders/{no}` | ✓ | List / create / track orders |
+| POST | `/orders/{no}/pay` · GET `/payments/{ref}/verify` | ✓ | Pay & verify |
+| GET | `/wallet` · POST `/wallet/fund` | ✓ | Wallet balance / funding |
+| POST | `/loyalty/redeem` · `/orders/{no}/review` | ✓ | Redeem points / review |
+| GET | `/rider/orders` · POST `/rider/orders/{no}/status` | ✓ | Rider endpoints |
+| POST | `/webhooks/paystack` · `/webhooks/flutterwave` | sig | Async payment confirmation |
+
+## 🗂️ Folder Structure
+
+```
+app/
+├── Console/Commands/       # subscriptions:renew, xlaundry:production-check
+├── Http/Controllers/       # Admin/ · Api/ · Customer/ · Rider/ + public
+├── Models/                 # 45 Eloquent models
+├── Notifications/          # queued order-status notifications
+├── Observers/              # loyalty award on order completion
+└── Services/               # OrderService, WalletService, LoyaltyService, Payments/
+database/
+├── migrations/             # 21 migrations
+└── seeders/                # DatabaseSeeder (demo) · ProductionSeeder (clean)
+resources/views/            # Blade: layouts, partials, components, admin, customer, rider
+routes/                     # web.php · auth.php · admin.php · api.php · console.php
+tests/Feature/              # 73 tests across 10 suites
+```
+
+## 🧪 Testing
 
 ```bash
 php artisan test
 ```
 
-68 feature tests cover the public site, RBAC, module gating, the order workflow,
-payments/wallet/webhooks, rate limiting, loyalty/referrals/subscriptions/reviews,
-and shop/inventory/
-reporting.
+73 feature tests cover the public site, RBAC, module gating, the order workflow,
+payments/wallet/webhooks, rate limiting, engagement, shop/inventory, reporting,
+and production hardening.
 
-## Deploying
+## 🔒 Security
 
-See **[DEPLOYMENT.md](DEPLOYMENT.md)** for the full go-live guide, and use the
-`.env.production.example` template. The gate is:
+- **Rate limiting** — login lockout (5 attempts/email+IP), API auth 10/min, authenticated API 60/min per user.
+- **Signature-verified webhooks** (HMAC / secret-hash), idempotent.
+- **RBAC** with per-resource ownership checks; validated file uploads.
+- Production preflight refuses debug mode, mock payments, or demo passwords going live.
 
-```bash
-php artisan xlaundry:production-check   # must exit 0
-```
+## 📈 Future Improvements
 
-It blocks on: `APP_DEBUG=true`, a localhost `APP_URL`, no payment gateway keys
-(mock mode auto-approves payments — the app refuses this in production),
-unroutable mail, missing storage link, or an admin still using the demo password.
+- Flutter customer & rider mobile apps (API is ready).
+- Two-factor authentication for staff + login history / audit trail.
+- SMS notifications (Termii / Twilio) and push notifications.
+- Advanced HR/payroll and an expenses/accounting module.
+- Automated database backups & error monitoring (Sentry).
 
-> Seed production with `php artisan db:seed --class=ProductionSeeder --force`
-> (scaffolding + one generated-password admin). `DatabaseSeeder` is the **demo**
-> seeder — it creates accounts with the password `password`; never run it live.
+## 📄 License
 
-## Roadmap
+Released under the **[MIT License](LICENSE)**.
 
-The web platform and REST API are complete across all planned modules. Remaining
-work is external to this repository:
+## 👤 Developer
 
-- **Flutter apps** — Customer & Rider mobile apps consuming the `/api/v1` REST API
-  (the backend endpoints are ready).
-- **Live payment keys** — add real Paystack/Flutterwave keys in Admin → Settings
-  to switch the gateways out of dev-mock mode; wire provider webhooks for
-  asynchronous confirmation.
-- **Staff app & advanced HR/payroll** — the roles and structure are in place.
+**seunoseya44-tech**
+GitHub: [@seunoseya44-tech](https://github.com/seunoseya44-tech)
+
+_Contact: add your email / LinkedIn here._
 
 ---
 
-## License
-
-Proprietary — © X-Laundry. Built on the Laravel framework (MIT).
+<p align="center"><i>Built with Laravel 13 · Designed for the Nigerian laundry industry.</i></p>

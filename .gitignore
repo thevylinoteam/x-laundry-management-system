@@ -30,3 +30,12 @@ Thumbs.db
 /storage/app/public/*
 !/storage/app/public/.gitignore
 /database/database.sqlite
+/database/*.sqlite
+/database/*.sqlite-journal
+.env.staging
+/storage/logs/*
+!/storage/logs/.gitignore
+/bootstrap/cache/*.php
+.fleet
+*.swp
+*.bak
